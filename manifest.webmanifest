@@ -1,0 +1,41 @@
+{
+ "name": "Both Side Print",
+ "short_name": "2-Side Print",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2effc",
+ "theme_color": "#6425d0",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "share_target": {
+  "action": "./share",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "files": [
+    {
+     "name": "files",
+     "accept": [
+      "application/pdf",
+      ".pdf",
+      "image/*"
+     ]
+    }
+   ]
+  }
+ }
+}

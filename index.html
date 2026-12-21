@@ -4,58 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Both Side Print</title>
-<meta name="claude:search" content="A colorful mobile page for two-sided printing of photos and PDFs. It guides you to print fronts, turn the paper, then print backs, with popups and animations.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6425d0"><link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light;--bg:#fff6fb;--card:#fff;--ink:#27124d;--soft:#655083;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#160c2b;--card:#251545;--ink:#f7f1ff;--soft:#c4b2e4}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#160c2b;--card:#251545;--ink:#f7f1ff;--soft:#c4b2e4}
+:root{color-scheme:light;--bg:#f2effc;--card:#fff;--ink:#21104a;--soft:#655887;--f:#d6176e;--b:#1565e0;--v:#6425d0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#140b29;--card:#241743;--ink:#f6f1ff;--soft:#bdaee0}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Baloo 2',system-ui,sans-serif}
-main{max-width:460px;margin:auto;padding:16px 16px 40px}
-header{background:linear-gradient(135deg,#d6176e,#7b2ff7 55%,#1565e0);color:#fff;border-radius:24px;padding:24px 20px}
-h1{margin:0;font-size:2.3rem;line-height:1.05}header p{margin:8px 0 0}
-.btn{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;border:0;border-radius:16px;padding:14px;margin-top:12px;font:inherit;font-weight:800;font-size:1.05rem;color:#fff;background:#7b2ff7;cursor:pointer;text-decoration:none}
-.pink{background:#d6176e}.blue{background:#1565e0}.green{background:#087a4b}
-.btn:disabled{opacity:.4}
-input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-input:focus+label,button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.pg{background:var(--card);border:3px solid #d6176e;border-radius:14px;padding:8px;text-align:center}
-.pg.back{border-color:#1565e0}
-.pg img{width:100%;height:170px;object-fit:contain;background:#fff}
-.pg button{border:0;border-radius:10px;width:40px;height:38px;margin:4px 2px 0;background:#ffd54a;color:#27124d;font:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Baloo 2',system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(110px + env(safe-area-inset-bottom,0px))}
+header{background:var(--v);color:#fff;border-radius:8px 44px 8px 8px;padding:22px 20px;box-shadow:8px 8px 0 var(--f)}
+h1{margin:0;font-size:2.1rem;line-height:1.05}header p{margin:6px 0 0}
+.btn{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;padding:10px;margin-top:10px;font:inherit;font-weight:800;color:#fff;background:var(--v);cursor:pointer;text-decoration:none}
+.pink{background:var(--f)}.blue{background:var(--b)}.green{background:#087a4b}.btn:disabled{opacity:.4}
+.add{margin-top:24px;min-height:96px;flex-direction:column;background:var(--card);color:var(--ink);border:3px dashed var(--f)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input:focus-visible+label,button:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.doc{background:var(--card);border-radius:16px;padding:12px;margin-top:12px}
+.top{display:flex;gap:8px;align-items:center}.top div{flex:1;min-width:0;overflow-wrap:anywhere}small{display:block;color:var(--soft)}
+.icon{border:0;background:var(--bg);color:var(--ink);border-radius:12px;width:44px;height:44px;display:grid;place-items:center}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-top:10px}
+.pg{flex:none;width:84px;padding:4px;border:0;border-bottom:6px solid var(--f);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem}
+.pg.back{border-color:var(--b)}.pg img{display:block;width:100%;height:100px;object-fit:contain;background:#fff}
 .check{display:flex;gap:10px;margin-top:14px;color:var(--soft)}
+#bar2{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 16px #0003}#bar2 .btn{max-width:448px;margin-inline:auto}
 svg.lucide{width:20px;height:20px;flex:none}
-dialog{width:min(360px,92vw);border:0;border-radius:24px;padding:20px;background:var(--card);color:var(--ink);text-align:center}
-dialog::backdrop{background:rgba(30,8,60,.65)}
-dialog h2{margin:0 0 4px}dialog p{color:var(--soft);margin:0}
-#anim{width:150px;height:150px;margin:auto}
-#toast{position:fixed;left:16px;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:428px;margin-inline:auto;background:#b3123f;color:#fff;border-radius:14px;padding:14px;display:flex;gap:10px;z-index:20}
-#toast.ok{background:#087a4b}
-#print{display:none}
-#prog{position:fixed;left:16px;right:16px;top:0;margin:calc(12px + env(safe-area-inset-top,0px)) auto 0;max-width:428px;background:var(--card);border:3px solid #7b2ff7;border-radius:14px;padding:12px;z-index:30}
-progress{width:100%;height:16px;accent-color:#d6176e}details{margin-top:20px;background:var(--card);border-radius:14px;padding:12px}
+dialog{width:100%;max-width:480px;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);text-align:center}
+dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog::backdrop,#prog{background:#14082cbb}dialog h2{margin:0}dialog p{color:var(--soft);margin:4px 0}#anim{width:120px;height:120px;margin:auto}
+#prog{position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:30}#prog div{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center}
+progress{width:100%;height:16px;accent-color:var(--f)}
+#toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));max-width:448px;margin:auto;background:#b3123f;color:#fff;border-radius:14px;padding:14px;display:flex;gap:10px;z-index:40}#toast.ok{background:#087a4b}
+details{margin-top:20px;background:var(--card);border-radius:14px;padding:12px}#print{display:none}
 @page{size:A4;margin:8mm}
-@media print{:root{padding:0}body{background:#fff}body>:not(#print){display:none!important}#print{display:block}#print div{height:270mm;display:flex;align-items:center;justify-content:center;break-after:page;overflow:hidden}#print div:last-child{break-after:auto}#print img{max-width:100%;max-height:100%}}
+@media print{body{background:#fff}body>:not(#print){display:none!important}#print{display:block}#print div{height:270mm;display:flex;align-items:center;justify-content:center;break-after:page;overflow:hidden}#print div:last-child{break-after:auto}#print img{max-width:100%;max-height:100%}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Both side print</h1><p>Add your pages. We tell you when to turn the paper.</p></header>
+<header><h1>Both side print</h1><p>Add files, or share them here from any app.</p></header>
 <input type="file" id="pick" accept="image/*,application/pdf" multiple>
-<label class="btn pink" for="pick"><i data-lucide="image-plus"></i>Add photos or PDF</label>
-<div id="prog" role="status" hidden><span id="ptext"></span><progress id="bar" max="100"></progress></div>
-<div id="list" class="grid"></div>
+<label class="btn add" for="pick"><i data-lucide="file-plus-2"></i>Add PDFs or photos</label>
+<button class="btn blue" id="install" hidden><i data-lucide="download"></i>Install app to enable sharing</button>
 <p id="count" role="status"></p>
-<label class="check"><input type="checkbox" id="rev">Print backs in reverse order (use if a test gives the wrong pairs)</label>
-<label class="check"><input type="checkbox" id="epson" checked>Print with the Epson iPrint app</label>
-<button class="btn green" id="go" disabled><i data-lucide="printer"></i>Start printing</button>
+<div id="list"></div>
+<label class="check"><input type="checkbox" id="rev">Print backs in reverse order (if a test gives wrong pairs)</label>
+<label class="check"><input type="checkbox" id="epson" checked>Send to a printer app such as Epson iPrint</label>
 <button class="btn blue" id="clear" hidden><i data-lucide="trash-2"></i>Clear all</button>
-<a class="btn green" id="wa" target="_blank" rel="noopener" hidden><i data-lucide="share-2"></i>Share on WhatsApp</a>
+<a class="btn green" id="wa" target="_blank" rel="noopener" hidden><i data-lucide="share-2"></i>Share this app on WhatsApp</a>
 <details><summary>Wi-Fi printer not showing? (Android)</summary><ol><li>Put the phone and printer on the same Wi-Fi, not a guest network.</li><li>Install Epson Print Enabler from Play Store.</li><li>In phone Settings, search Printing and turn Epson Print Enabler on.</li><li>In the print screen, tap All printers and pick your Epson.</li></ol></details>
 </main>
+<div id="bar2"><button class="btn pink" id="go" disabled><i data-lucide="printer"></i>Start printing</button></div>
 <dialog id="dlg" aria-labelledby="dt"><div id="anim" aria-hidden="true"></div><h2 id="dt"></h2><p id="dp"></p><div id="db"></div></dialog>
+<div id="prog" role="status" hidden><div><p id="ptext"></p><progress id="bar" max="100"></progress></div></div>
 <div id="toast" role="alert" hidden></div>
 <div id="print"></div>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -65,8 +65,9 @@ progress{width:100%;height:16px;accent-color:#d6176e}details{margin-top:20px;bac
 <script>
 const $=id=>document.getElementById(id);
 const icons=()=>window.lucide&&lucide.createIcons();
-let pages=[],busy=false,anim,timer,downloads=null;
-const inClaude=!!(window.claude&&window.claude.use);
+let docs=[],busy=false,anim,timer,installer;
+const MAX=300;
+const all=()=>docs.flatMap(d=>d.pages);
 
 /* Lottie animations */
 const v=k=>({a:0,k});
@@ -105,7 +106,6 @@ function toast(text,ok){
   t.innerHTML=`<i data-lucide="${ok?'circle-check':'triangle-alert'}"></i>`;t.append(text);
   icons();clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,5000);
 }
-
 function prog(done,total,text){
   const box=$('prog');box.hidden=total===undefined;
   if(box.hidden)return;
@@ -118,142 +118,190 @@ function prog(done,total,text){
 function toJpg(source,w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(source,0,0,w,h);
-  return c.toDataURL('image/jpeg',.88);
+  return c.toDataURL('image/jpeg',.9);
 }
-async function addImage(f){
+async function readImage(f){
   const url=URL.createObjectURL(f),img=new Image();
   try{
     img.src=url;await img.decode();
-    const k=Math.min(1,1800/Math.max(img.width,img.height));
-    pages.push(toJpg(img,img.width*k,img.height*k));
+    const k=Math.min(1,2400/Math.max(img.width,img.height)),jpg=toJpg(img,img.width*k,img.height*k);
+    return{thumb:jpg,jpg,big:async()=>jpg};
   }finally{URL.revokeObjectURL(url)}
 }
-async function addPdf(f){
-  if(!window.pdfjsLib)throw Error('net');
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
-  for(let n=1;n<=doc.numPages;n++){
-    if(pages.length>=60)throw Error('max');
-    await prog(n-1,doc.numPages,'Reading PDF page '+n+' of '+doc.numPages);
-    const p=await doc.getPage(n),b=p.getViewport({scale:1});
-    const view=p.getViewport({scale:1800/Math.max(b.width,b.height)});
-    const c=document.createElement('canvas');c.width=view.width;c.height=view.height;
-    await p.render({canvasContext:c.getContext('2d'),viewport:view}).promise;
-    pages.push(c.toDataURL('image/jpeg',.88));
-  }
+async function render1(p,size){
+  const b=p.getViewport({scale:1}),view=p.getViewport({scale:size/Math.max(b.width,b.height)});
+  const c=document.createElement('canvas');c.width=view.width;c.height=view.height;
+  await p.render({canvasContext:c.getContext('2d'),viewport:view,intent:'print'}).promise;
+  return c.toDataURL('image/jpeg',.9);
 }
-$('pick').onchange=async e=>{
-  const files=[...e.target.files];e.target.value='';
-  busy=true;render();$('count').textContent='Adding your pages…';
-  for(const [n,f] of files.entries()){
-    await prog(n,files.length,'Reading '+f.name);
+async function readPdf(f){
+  if(!window.pdfjsLib||!window.PDFLib)throw Error('net');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const bytes=await f.arrayBuffer();
+  const view=await pdfjsLib.getDocument({data:bytes.slice(0),isEvalSupported:false}).promise;
+  if(all().length+view.numPages>MAX)throw Error('max');
+  let lib=null;try{lib=await PDFLib.PDFDocument.load(bytes)}catch(e){}
+  const out=[];
+  for(let i=0;i<view.numPages;i++){
+    await prog(i,view.numPages,`${f.name}: page ${i+1} of ${view.numPages}`);
+    const p=await view.getPage(i+1),page={thumb:await render1(p,240),lib,i,big:()=>render1(p,2000)};
+    if(!lib)page.jpg=await page.big();
+    out.push(page);
+  }
+  return out;
+}
+async function addFiles(items){
+  busy=true;render();
+  for(const [n,{f,key}] of items.entries()){
+    await prog(n,items.length,'Reading '+f.name);
     try{
-      if(pages.length>=60)throw Error('max');
-      if(f.size>25e6)throw Error('big');
-      await(f.type==='application/pdf'||/\.pdf$/i.test(f.name)?addPdf(f):addImage(f));
+      if(all().length>=MAX)throw Error('max');
+      if(f.size>50e6)throw Error('big');
+      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))docs.push({name:f.name.replace(/\.pdf$/i,''),pages:await readPdf(f),keys:[key]});
+      else{
+        const page=await readImage(f);let d=docs.find(d=>d.photos);
+        if(!d)docs.push(d={name:'Photos',photos:true,pages:[],keys:[]});
+        d.pages.push(page);d.keys.push(key);
+      }
     }catch(x){
-      toast(x.message==='max'?'Limit is 60 pages. Print these first.':x.message==='big'?f.name+' is over 25 MB. Use a smaller file.':x.message==='net'?'Check your internet and reload.':x.name==='PasswordException'?f.name+' is locked. Remove its password first.':'Could not open '+f.name+'. Use a JPG, PNG or PDF.');
+      forget([key]);
+      toast(x.message==='max'?`Limit is ${MAX} pages. Print these first.`:x.message==='big'?f.name+' is over 50 MB.':x.message==='net'?'Check your internet and reload.':x.name==='PasswordException'?f.name+' is locked. Remove its password first.':'Could not open '+f.name+'. Use a PDF, JPG or PNG.');
     }
   }
   prog();busy=false;render();
+}
+/* Files are kept in an inbox so shares from other apps add up */
+const box=()=>window.caches?caches.open('inbox'):Promise.reject();
+async function keep(f){
+  const key=new URL('./inbox/'+Date.now()+'-'+Math.random().toString(36).slice(2),location.href).href;
+  try{await(await box()).put(key,new Response(f,{headers:{'x-name':encodeURIComponent(f.name),'content-type':f.type}}))}catch(e){}
+  return key;
+}
+async function forget(keys){try{const c=await box();for(const k of keys)await c.delete(k)}catch(e){}}
+async function restore(){
+  try{
+    const c=await box(),items=[];
+    for(const req of await c.keys()){
+      const r=await c.match(req),blob=await r.blob();
+      items.push({f:new File([blob],decodeURIComponent(r.headers.get('x-name')),{type:r.headers.get('content-type')}),key:req.url});
+    }
+    if(items.length)await addFiles(items);
+  }catch(e){}
+  if(location.search){if(location.search==='?shared'&&docs.length)toast('Shared files added',true);history.replaceState(null,'','./')}
+}
+$('pick').onchange=async e=>{
+  const files=[...e.target.files];e.target.value='';
+  const items=[];for(const f of files)items.push({f,key:await keep(f)});
+  addFiles(items);
 };
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e}
+function iconBtn(icon,label,fn){const b=el('button','icon');b.ariaLabel=label;b.innerHTML=`<i data-lucide="${icon}"></i>`;b.disabled=busy;b.onclick=fn;return b}
+function editPage(d,n){
+  const move=s=>()=>{[d.pages[n],d.pages[n+s]]=[d.pages[n+s],d.pages[n]];render()};
+  const acts=[];
+  if(n>0)acts.push(['Move earlier','arrow-left','blue',move(-1)]);
+  if(n<d.pages.length-1)acts.push(['Move later','arrow-right','blue',move(1)]);
+  acts.push(['Remove page','trash-2','pink',()=>{d.pages.splice(n,1);if(!d.pages.length){forget(d.keys);docs=docs.filter(x=>x!==d)}render()}],['Done','check','green']);
+  pop('flip','Page '+(n+1),d.name,acts);
+}
 function render(){
   $('list').textContent='';
-  pages.forEach((src,n)=>{
-    const d=document.createElement('div'),i=new Image();d.className='pg'+(n%2?' back':'');
-    i.src=src;i.alt='Page '+(n+1);
-    d.append(i,`Sheet ${(n>>1)+1}, ${n%2?'back':'front'}`,document.createElement('br'));
-    [['arrow-left','Move earlier',-1],['arrow-right','Move later',1],['x','Remove',0]].forEach(([icon,label,step])=>{
-      const b=document.createElement('button');b.ariaLabel=label;b.innerHTML=`<i data-lucide="${icon}">${step<0?'←':step?'→':'✕'}</i>`;
-      b.disabled=busy||(!!step&&!pages[n+step]);
-      b.onclick=()=>{if(step)[pages[n],pages[n+step]]=[pages[n+step],pages[n]];else pages.splice(n,1);render()};
-      d.append(b);
+  docs.forEach((d,k)=>{
+    const card=el('section','doc'),top=el('div','top'),name=el('div','',d.name),strip=el('div','strip');
+    name.append(el('small','',`${d.pages.length} page(s), ${Math.ceil(d.pages.length/2)} sheet(s)`));
+    top.append(name);
+    if(k)top.append(iconBtn('arrow-up','Move file up',()=>{[docs[k-1],docs[k]]=[docs[k],docs[k-1]];render()}));
+    top.append(iconBtn('x','Remove file',()=>{forget(d.keys);docs.splice(k,1);render()}));
+    d.pages.forEach((p,n)=>{
+      const b=el('button','pg'+(n%2?' back':'')),i=new Image();i.src=p.thumb;i.alt='';
+      b.append(i,`${(n>>1)+1} ${n%2?'back':'front'}`);b.disabled=busy;b.onclick=()=>editPage(d,n);strip.append(b);
     });
-    $('list').append(d);
+    card.append(top,strip);$('list').append(card);
   });
-  $('count').textContent=pages.length?`${pages.length} page(s), ${Math.ceil(pages.length/2)} sheet(s) of paper`:'No pages yet. Add a photo or PDF to begin.';
-  $('go').disabled=busy||!pages.length;$('clear').hidden=busy||!pages.length;
+  const sheets=docs.reduce((s,d)=>s+Math.ceil(d.pages.length/2),0);
+  $('count').textContent=busy?'Adding your files…':docs.length?`${docs.length} file(s), ${all().length} page(s), ${sheets} sheet(s). Tap a page to edit it.`:'No files yet.';
+  $('go').disabled=busy||!docs.length;$('clear').hidden=busy||!docs.length;
   icons();
 }
-
-/* Printing: null in a list means a blank side */
-async function output(list,name){
+/* Printing: null means a blank side. PDF pages are copied unchanged. */
+async function output(list,name,then){
   try{
-    if(inClaude||$('epson').checked){
-      if(inClaude&&!downloads)throw Error();
-      const doc=await PDFLib.PDFDocument.create();
-      for(const [n,src] of list.entries()){
-        await prog(n,list.length,'Preparing page '+(n+1)+' of '+list.length);
-        const page=doc.addPage([595.28,841.89]);
-        if(!src)continue;
-        const img=await doc.embedJpg(src),k=Math.min(559/img.width,806/img.height);
+    if($('epson').checked){
+      const out=await PDFLib.PDFDocument.create(),groups=new Map(),copy=new Map();
+      for(const p of list)if(p&&p.lib){if(!groups.has(p.lib))groups.set(p.lib,[]);groups.get(p.lib).push(p)}
+      for(const [lib,ps] of groups)(await out.copyPages(lib,ps.map(p=>p.i))).forEach((c,k)=>copy.set(ps[k],c));
+      for(const [n,p] of list.entries()){
+        await prog(n,list.length,`Preparing page ${n+1} of ${list.length}`);
+        if(copy.has(p)){out.addPage(copy.get(p));continue}
+        const page=out.addPage([595.28,841.89]);
+        if(!p)continue;
+        const img=await out.embedJpg(p.jpg),k=Math.min(559/img.width,806/img.height);
         page.drawImage(img,{x:(595.28-img.width*k)/2,y:(841.89-img.height*k)/2,width:img.width*k,height:img.height*k});
       }
-      const blob=new Blob([await doc.save()],{type:'application/pdf'});
-      prog();
-      if(inClaude){
-        await downloads.save({filename:name+'.pdf',data:blob});
-        toast('PDF saved. Open it in Epson iPrint and print.',true);
-      }else await sendToApp(blob,name);
+      const blob=new Blob([await out.save()],{type:'application/pdf'});
+      prog();await sendToApp(blob,name);
     }else{
       $('print').textContent='';
-      const waits=list.map(src=>{
-        const d=document.createElement('div');$('print').append(d);
-        if(!src){d.textContent='\u00a0';return}
-        const i=new Image();i.src=src;d.append(i);return i.decode();
-      });
-      for(const [n,w] of waits.entries()){await prog(n,waits.length,'Preparing to print');await w}
-      prog();
-      window.print();
+      for(const [n,p] of list.entries()){
+        await prog(n,list.length,'Preparing to print');
+        const d=el('div');$('print').append(d);
+        if(!p){d.textContent='\u00a0';continue}
+        const i=new Image();i.src=await p.big();d.append(i);await i.decode();
+      }
+      prog();window.print();
     }
-    return true;
+    then();
   }catch(x){
     prog();
-    if(x.message==='stop')return false;
-    pop('flip','Printing did not start','Open this website in Chrome or Safari and try again.',[['Try again','rotate-cw','pink',()=>step(list,name)],['Close','x','blue']]);
-    return false;
+    if(x.message!=='stop')pop('flip','Printing did not start','Open this app in Chrome and try again.',[['Try again','rotate-cw','pink',()=>output(list,name,then)],['Close','x','blue']]);
   }
 }
 function sendToApp(blob,name){
   const file=new File([blob],name+'.pdf',{type:'application/pdf'});
   return new Promise((ok,no)=>{
+    const cancel=['Cancel','x','blue',()=>no(Error('stop'))];
     const save=()=>{
-      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.pdf';document.body.append(a);a.click();a.remove();
-      pop('print','PDF downloaded','Open Epson iPrint and pick '+name+'.pdf to print it.',[['I printed it','check','green',ok],['Cancel','x','blue',()=>no(Error('stop'))]]);
+      const a=el('a');a.href=URL.createObjectURL(blob);a.download=name+'.pdf';document.body.append(a);a.click();a.remove();
+      pop('print','PDF downloaded','Open '+name+'.pdf in your printer app and print it.',[['I printed it','check','green',ok],cancel]);
     };
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      const ask=()=>pop('print','Your file is ready','Tap below, then choose Epson iPrint from the list.',[['Send to iPrint','printer','green',()=>navigator.share({files:[file]}).then(ok,x=>x.name==='AbortError'?ask():save())],['Save PDF instead','download','pink',save],['Cancel','x','blue',()=>no(Error('stop'))]]);
-      ask();
-    }else save();
+    if(!(navigator.canShare&&navigator.canShare({files:[file]})))return save();
+    const ask=()=>pop('print',name+' is ready','Choose your printer app from the list.',[['Send to printer app','printer','green',()=>navigator.share({files:[file]}).then(ok,x=>x.name==='AbortError'?ask():save())],['Save PDF instead','download','pink',save],cancel]);
+    ask();
   });
 }
-let next=()=>{};
-async function step(list,name){if(await output(list,name))next()}
 const done=()=>pop('ok','All done','Check that every sheet has the right front and back.',[['Finish','check','green']]);
-
-function auto(){
-  next=done;
-  pop('print','Turn on two-sided','On the print screen, choose two-sided and long edge.',[['Print all pages','printer','green',()=>step(pages,'all-pages')],['Cancel','x','blue']]);
-}
-function manual(){
-  const fronts=pages.filter((_,n)=>!(n%2));
-  const backs=fronts.map((_,n)=>pages[2*n+1]||null);
+/* groups: one print job each. Every file starts on a new sheet. */
+function start(groups,auto,n=0){
+  if(n===groups.length)return done();
+  const g=groups[n],tag=groups.length>1?`File ${n+1} of ${groups.length}. `:'',name=g.length>1?'batch':g[0].name;
+  const next=()=>start(groups,auto,n+1);
+  const list=g.flatMap(d=>d.pages.length%2?[...d.pages,null]:d.pages);
+  const cancel=['Cancel','x','blue'];
+  if(auto)return pop('print',tag+'Two-sided on',`${name}: choose two-sided, long edge, on the print screen.`,[['Print','printer','green',()=>output(list,name,next)],cancel]);
+  const fronts=list.filter((_,i)=>!(i%2)),backs=list.filter((_,i)=>i%2);
   if($('rev').checked)backs.reverse();
-  const printFronts=()=>{next=pages.length>1?turn:done;step(fronts,'1-fronts')};
-  const turn=()=>pop('flip','Now turn the paper',`Wait for all ${fronts.length} sheet(s). Keep them in order, turn the stack to the blank side and put it back in the tray.`,[['I turned it, print backs','refresh-cw','green',()=>{next=done;step(backs,'2-backs')}],['Print fronts again','rotate-ccw','blue',printFronts]]);
-  pop('print','Step 1: fronts',`${fronts.length} sheet(s) will print. Keep two-sided OFF. Test with one sheet first.`,[['Print fronts','printer','pink',printFronts],['Cancel','x','blue']]);
+  const after=()=>{
+    if(!backs.some(Boolean))return next();
+    pop('flip','Now turn the paper',`Wait for all ${fronts.length} sheet(s). Keep their order, turn the stack to the blank side and reload it.`,[['Print backs','refresh-cw','green',()=>output(backs,name+'-backs',next)],['Print fronts again','rotate-ccw','blue',printFronts]]);
+  };
+  const printFronts=()=>output(fronts,name+'-fronts',after);
+  pop('print',tag+'Fronts',`${name}: ${fronts.length} sheet(s). Keep two-sided off.`,[['Print fronts','printer','pink',printFronts],cancel]);
 }
-$('go').onclick=()=>pop('print','Your printer','Can it print both sides by itself?',[['Yes, do it all at once','zap','green',auto],['No, I will turn the paper','refresh-cw','pink',manual],['Cancel','x','blue']]);
-$('clear').onclick=()=>pop('flip','Remove all pages?','You will need to add them again.',[['Remove all','trash-2','pink',()=>{pages=[];render()}],['Keep them','check','green']]);
-addEventListener('offline',()=>toast('You are offline. Connect to the internet.'));
-
-if(inClaude){
-  window.claude.use('downloads').then(d=>{downloads=d;if(!d)toast('Saving is not available here. Ask for the public website link.')});
-}else if(location.protocol.startsWith('http')){
+function batch(auto){
+  if(docs.length<2)return start([docs],auto);
+  pop('print','Batch printing',`${docs.length} files. Each one starts on a new sheet.`,[['All files together','layers','green',()=>start([docs],auto)],['One file at a time','list-ordered','pink',()=>start(docs.map(d=>[d]),auto)],['Cancel','x','blue']]);
+}
+$('go').onclick=()=>pop('print','Your printer','Can it print both sides by itself?',[['Yes, both sides itself','zap','green',()=>batch(true)],['No, I will turn the paper','refresh-cw','pink',()=>batch(false)],['Cancel','x','blue']]);
+$('clear').onclick=()=>pop('flip','Remove all files?','You will need to add them again.',[['Remove all','trash-2','pink',()=>{docs.forEach(d=>forget(d.keys));docs=[];render()}],['Keep them','check','green']]);
+addEventListener('offline',()=>toast('You are offline.'));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;$('install').hidden=false});
+$('install').onclick=()=>{installer.prompt();$('install').hidden=true};
+if(location.protocol.startsWith('http')){
   $('wa').hidden=false;
-  $('wa').href='https://wa.me/?text='+encodeURIComponent('Print both sides from your phone: '+location.href);
+  $('wa').href='https://wa.me/?text='+encodeURIComponent('Print both sides from your phone: '+location.origin+location.pathname);
 }
-render();
+if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>toast('Sharing from other apps is not available here.'));
+render();restore();
 </script>
 </body>
 </html>
