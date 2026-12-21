@@ -34,6 +34,8 @@ dialog h2{margin:0 0 4px}dialog p{color:var(--soft);margin:0}
 #toast{position:fixed;left:16px;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:428px;margin-inline:auto;background:#b3123f;color:#fff;border-radius:14px;padding:14px;display:flex;gap:10px;z-index:20}
 #toast.ok{background:#087a4b}
 #print{display:none}
+#prog{position:fixed;left:16px;right:16px;top:0;margin:calc(12px + env(safe-area-inset-top,0px)) auto 0;max-width:428px;background:var(--card);border:3px solid #7b2ff7;border-radius:14px;padding:12px;z-index:30}
+progress{width:100%;height:16px;accent-color:#d6176e}details{margin-top:20px;background:var(--card);border-radius:14px;padding:12px}
 @page{size:A4;margin:8mm}
 @media print{:root{padding:0}body{background:#fff}body>:not(#print){display:none!important}#print{display:block}#print div{height:270mm;display:flex;align-items:center;justify-content:center;break-after:page;overflow:hidden}#print div:last-child{break-after:auto}#print img{max-width:100%;max-height:100%}}
 </style>
@@ -43,12 +45,15 @@ dialog h2{margin:0 0 4px}dialog p{color:var(--soft);margin:0}
 <header><h1>Both side print</h1><p>Add your pages. We tell you when to turn the paper.</p></header>
 <input type="file" id="pick" accept="image/*,application/pdf" multiple>
 <label class="btn pink" for="pick"><i data-lucide="image-plus"></i>Add photos or PDF</label>
+<div id="prog" role="status" hidden><span id="ptext"></span><progress id="bar" max="100"></progress></div>
 <div id="list" class="grid"></div>
 <p id="count" role="status"></p>
 <label class="check"><input type="checkbox" id="rev">Print backs in reverse order (use if a test gives the wrong pairs)</label>
+<label class="check"><input type="checkbox" id="epson" checked>Print with the Epson iPrint app</label>
 <button class="btn green" id="go" disabled><i data-lucide="printer"></i>Start printing</button>
 <button class="btn blue" id="clear" hidden><i data-lucide="trash-2"></i>Clear all</button>
 <a class="btn green" id="wa" target="_blank" rel="noopener" hidden><i data-lucide="share-2"></i>Share on WhatsApp</a>
+<details><summary>Wi-Fi printer not showing? (Android)</summary><ol><li>Put the phone and printer on the same Wi-Fi, not a guest network.</li><li>Install Epson Print Enabler from Play Store.</li><li>In phone Settings, search Printing and turn Epson Print Enabler on.</li><li>In the print screen, tap All printers and pick your Epson.</li></ol></details>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div id="anim" aria-hidden="true"></div><h2 id="dt"></h2><p id="dp"></p><div id="db"></div></dialog>
 <div id="toast" role="alert" hidden></div>
@@ -101,6 +106,14 @@ function toast(text,ok){
   icons();clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,5000);
 }
 
+function prog(done,total,text){
+  const box=$('prog');box.hidden=total===undefined;
+  if(box.hidden)return;
+  const pct=Math.round((done+1)/(total+1)*100);
+  $('bar').value=pct;$('ptext').textContent=`${text} (${pct}%)`;
+  return new Promise(r=>setTimeout(r,40));
+}
+
 /* Adding files */
 function toJpg(source,w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;
@@ -121,6 +134,7 @@ async function addPdf(f){
   const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
   for(let n=1;n<=doc.numPages;n++){
     if(pages.length>=60)throw Error('max');
+    await prog(n-1,doc.numPages,'Reading PDF page '+n+' of '+doc.numPages);
     const p=await doc.getPage(n),b=p.getViewport({scale:1});
     const view=p.getViewport({scale:1800/Math.max(b.width,b.height)});
     const c=document.createElement('canvas');c.width=view.width;c.height=view.height;
@@ -131,7 +145,8 @@ async function addPdf(f){
 $('pick').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';
   busy=true;render();$('count').textContent='Adding your pages…';
-  for(const f of files){
+  for(const [n,f] of files.entries()){
+    await prog(n,files.length,'Reading '+f.name);
     try{
       if(pages.length>=60)throw Error('max');
       if(f.size>25e6)throw Error('big');
@@ -140,7 +155,7 @@ $('pick').onchange=async e=>{
       toast(x.message==='max'?'Limit is 60 pages. Print these first.':x.message==='big'?f.name+' is over 25 MB. Use a smaller file.':x.message==='net'?'Check your internet and reload.':x.name==='PasswordException'?f.name+' is locked. Remove its password first.':'Could not open '+f.name+'. Use a JPG, PNG or PDF.');
     }
   }
-  busy=false;render();
+  prog();busy=false;render();
 };
 function render(){
   $('list').textContent='';
@@ -164,17 +179,22 @@ function render(){
 /* Printing: null in a list means a blank side */
 async function output(list,name){
   try{
-    if(inClaude){
-      if(!downloads)throw Error();
+    if(inClaude||$('epson').checked){
+      if(inClaude&&!downloads)throw Error();
       const doc=await PDFLib.PDFDocument.create();
-      for(const src of list){
+      for(const [n,src] of list.entries()){
+        await prog(n,list.length,'Preparing page '+(n+1)+' of '+list.length);
         const page=doc.addPage([595.28,841.89]);
         if(!src)continue;
         const img=await doc.embedJpg(src),k=Math.min(559/img.width,806/img.height);
         page.drawImage(img,{x:(595.28-img.width*k)/2,y:(841.89-img.height*k)/2,width:img.width*k,height:img.height*k});
       }
-      await downloads.save({filename:name+'.pdf',data:new Blob([await doc.save()],{type:'application/pdf'})});
-      toast('PDF saved. Open it and print.',true);
+      const blob=new Blob([await doc.save()],{type:'application/pdf'});
+      prog();
+      if(inClaude){
+        await downloads.save({filename:name+'.pdf',data:blob});
+        toast('PDF saved. Open it in Epson iPrint and print.',true);
+      }else await sendToApp(blob,name);
     }else{
       $('print').textContent='';
       const waits=list.map(src=>{
@@ -182,14 +202,30 @@ async function output(list,name){
         if(!src){d.textContent='\u00a0';return}
         const i=new Image();i.src=src;d.append(i);return i.decode();
       });
-      await Promise.all(waits);
+      for(const [n,w] of waits.entries()){await prog(n,waits.length,'Preparing to print');await w}
+      prog();
       window.print();
     }
     return true;
   }catch(x){
+    prog();
+    if(x.message==='stop')return false;
     pop('flip','Printing did not start','Open this website in Chrome or Safari and try again.',[['Try again','rotate-cw','pink',()=>step(list,name)],['Close','x','blue']]);
     return false;
   }
+}
+function sendToApp(blob,name){
+  const file=new File([blob],name+'.pdf',{type:'application/pdf'});
+  return new Promise((ok,no)=>{
+    const save=()=>{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.pdf';document.body.append(a);a.click();a.remove();
+      pop('print','PDF downloaded','Open Epson iPrint and pick '+name+'.pdf to print it.',[['I printed it','check','green',ok],['Cancel','x','blue',()=>no(Error('stop'))]]);
+    };
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      const ask=()=>pop('print','Your file is ready','Tap below, then choose Epson iPrint from the list.',[['Send to iPrint','printer','green',()=>navigator.share({files:[file]}).then(ok,x=>x.name==='AbortError'?ask():save())],['Save PDF instead','download','pink',save],['Cancel','x','blue',()=>no(Error('stop'))]]);
+      ask();
+    }else save();
+  });
 }
 let next=()=>{};
 async function step(list,name){if(await output(list,name))next()}
